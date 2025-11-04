@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game — Rowan's page</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        /* Minimal page-specific adjustments to keep layout consistent */
+        body { margin: 0; }
+        nav ul { list-style: none; display:flex; gap:12px; padding:12px; margin:0; background: rgba(0,0,0,0.2); }
+        nav a { color: #fff; text-decoration: none; }
+        .game-page { padding: 24px; display:flex; justify-content:center; }
+        .game-container { width: 1100px; max-width: calc(100% - 48px); background: radial-gradient(circle at 20% 10%, #0f5132,#062a1f); border-radius:18px; padding:16px; color:white; }
+        .table-content { display:flex; gap:20px; }
+        .hand { flex:1; min-height:140px; padding:10px; background: rgba(0,0,0,0.15); border-radius:10px; }
+        .cards { display:flex; gap:8px; overflow-x:auto; padding:6px; }
+        .card { width:56px; height:78px; border-radius:6px; background:#fff; color:#000; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+        .controls { display:flex; gap:8px; margin-top:12px; align-items:center; }
+        .message { margin-top:8px; }
+    </style>
+    <script src="JS/script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="discover.html">Discover UMD</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="game.html">Game</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="game-page">
+            <div class="game-container">
+                <header class="game-header">
+                    <h1 class="game-title">BLACKJACK</h1>
+                </header>
+
+                <div class="game-info">
+                    <div class="score">Chips: $<span id="chips">1000</span></div>
+                    <div class="score">Blackjacks: <span id="blackjacks">0</span></div>
+                </div>
+
+                <div class="table-content">
+                    <div class="hand dealer-hand">
+                        <h3>Dealer</h3>
+                        <div id="dealer-cards" class="cards" aria-live="polite"></div>
+                        <div id="dealer-value"></div>
+                    </div>
+
+                    <div class="hand player-hand">
+                        <h3>Player</h3>
+                        <div id="player-cards" class="cards" aria-live="polite"></div>
+                        <div id="player-value"></div>
+                    </div>
+
+                    <div style="width:140px;">
+                        <div id="card-deck" class="card-deck" aria-hidden="true"></div>
+                        <div class="chip-legend">Bet: $<span id="current-bet">0</span></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <label for="betRange">Bet</label>
+                    <input id="betRange" type="range" min="1" max="500" value="25">
+                    <button id="btn-deal">Deal</button>
+                    <button id="btn-hit" disabled>Hit</button>
+                    <button id="btn-stand" disabled>Stand</button>
+                    <button id="btn-double" disabled>Double</button>
+                    <button id="btn-new">New Game</button>
+                </div>
+
+                <div class="message" id="message" role="status"></div>
+
+                <footer style="margin-top:18px; text-align:center; font-size:0.9rem; opacity:0.8;">&copy; Rowan — All rights reserved.</footer>
+            </div>
+        </section>
+    </main>
+</body>
